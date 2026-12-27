@@ -10,7 +10,8 @@ handle_error() {
 }
 
 # Navigate to the application directory
-cd /home/ubuntu/src/mate-fastapi-homework-5 || handle_error "Failed to navigate to the application directory."
+PROJECT_DIR="${PROJECT_DIR:-/home/ubuntu/src/py-fastapi-homework-5-ec2-deploy-task}"
+cd "$PROJECT_DIR" || handle_error "Failed to navigate to the application directory: $PROJECT_DIR"
 
 # Fetch the latest changes from the remote repository
 echo "Fetching the latest changes from the remote repository..."

@@ -1956,10 +1956,10 @@ test-e2e:
 
 2. **Add the CI Workflow File**:
 
-   Create a file named `ci-pipeline.yml` inside `.github/workflows/` and paste the CI pipeline YAML configuration provided above.
+   Create a file named `main.yml` inside `.github/workflows/` and paste the CI pipeline YAML configuration provided above.
 
    ```bash
-   touch .github/workflows/ci-pipeline.yml
+   touch .github/workflows/main.yml
    ```
 
 3. **Commit and Push**:
@@ -1967,7 +1967,7 @@ test-e2e:
    Commit the new workflow file and push it to the `main` branch.
 
    ```bash
-   git add .github/workflows/ci-pipeline.yml
+   git add .github/workflows/main.yml
    git commit -m "Add CI Pipeline for automated testing"
    git push origin main
    ```
@@ -2028,7 +2028,7 @@ jobs:
       - name: Execute Deployment Script on EC2
         run: |
           ssh ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} \
-                'bash /home/ubuntu/path/to/your/project/commands/deploy.sh'
+                'bash /home/ubuntu/src/py-fastapi-homework-5-ec2-deploy-task/commands/deploy.sh'
 ```
 
 #### Understanding the CD Pipeline YAML Configuration
@@ -2092,7 +2092,7 @@ deploy:
     - name: Execute Deployment Script on EC2
       run: |
         ssh ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} \
-              'bash /home/ubuntu/path/to/your/project/commands/deploy.sh'
+              'bash /home/ubuntu/src/py-fastapi-homework-5-ec2-deploy-task/commands/deploy.sh'
 ```
 
 ##### **a. `if:`**
@@ -2158,13 +2158,13 @@ deploy:
     - name: Execute Deployment Script on EC2
       run: |
         ssh ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} \
-              'bash /home/ubuntu/path/to/your/project/commands/deploy.sh'
+              'bash /home/ubuntu/src/py-fastapi-homework-5-ec2-deploy-task/commands/deploy.sh'
     ```
 
     - **Purpose**: Connects to the EC2 instance via SSH and executes the `deploy.sh` script to update the application.
     - **Commands**:
       - **`ssh ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }}`**: Initiates an SSH connection using the username and host specified in GitHub Secrets.
-      - **`'bash /home/ubuntu/path/to/your/project/commands/deploy.sh'`**: Runs the deployment script located on the EC2 instance.
+      - **`'bash /home/ubuntu/src/py-fastapi-homework-5-ec2-deploy-task/commands/deploy.sh'`**: Runs the deployment script located on the EC2 instance.
 
 #### Setting Up the CD Pipeline
 
@@ -2298,10 +2298,10 @@ If you encounter issues with line endings in your `deploy.sh` script (common whe
 2. **Convert `deploy.sh` to Unix Format**:
 
    ```bash
-   dos2unix /path/to/your/project/commands/deploy.sh
+   dos2unix /home/ubuntu/src/py-fastapi-homework-5-ec2-deploy-task/commands/deploy.sh
    ```
 
-   **Replace `/path/to/your/project/`** with the actual path to your project directory on the EC2 instance.
+   The project directory is `/home/ubuntu/src/py-fastapi-homework-5-ec2-deploy-task`.
 
 ##### 3. **Configure SSH Keys in GitHub Secrets**
 
@@ -2313,7 +2313,7 @@ Ensure that your SSH keys are correctly added to GitHub Secrets to allow secure 
 
 ##### 4. **Use a Placeholder for Project Directory Path**
 
-In your `deploy.sh` script, replace the hardcoded project directory path (`/home/ubuntu/src/mate-fastapi-homework-5`) with a placeholder to make it adaptable.
+In your `deploy.sh` script, use the repository's actual project directory path.
 
 **Updated `deploy.sh` Script:**
 
@@ -2330,7 +2330,7 @@ handle_error() {
 }
 
 # Navigate to the application directory
-cd /home/ubuntu/path/to/your/project || handle_error "Failed to navigate to the application directory."
+cd /home/ubuntu/src/py-fastapi-homework-5-ec2-deploy-task || handle_error "Failed to navigate to the application directory."
 
 # Fetch the latest changes from the remote repository
 echo "Fetching the latest changes from the remote repository..."
@@ -2351,7 +2351,7 @@ docker compose -f docker-compose-prod.yml up -d --build || handle_error "Failed 
 echo "Deployment completed successfully."
 ```
 
-**Note:** Replace `/home/ubuntu/path/to/your/project` with the actual path to your project directory on the EC2 instance.
+**Note:** The project directory is `/home/ubuntu/src/py-fastapi-homework-5-ec2-deploy-task`.
 
 #### Updating and Verifying the Deployment Script
 
@@ -2360,7 +2360,7 @@ echo "Deployment completed successfully."
    Update the `cd` command in your `deploy.sh` script to reflect the correct project directory path.
 
    ```bash
-   cd /home/ubuntu/path/to/your/project || handle_error "Failed to navigate to the application directory."
+   cd /home/ubuntu/src/py-fastapi-homework-5-ec2-deploy-task || handle_error "Failed to navigate to the application directory."
    ```
 
 2. **Apply `dos2unix` (If Needed):**
@@ -2368,7 +2368,7 @@ echo "Deployment completed successfully."
    If you haven't already, convert the script to Unix format:
 
    ```bash
-   dos2unix /home/ubuntu/path/to/your/project/commands/deploy.sh
+   dos2unix /home/ubuntu/src/py-fastapi-homework-5-ec2-deploy-task/commands/deploy.sh
    ```
 
 3. **Set Execute Permissions:**
@@ -2376,7 +2376,7 @@ echo "Deployment completed successfully."
    Ensure that the `deploy.sh` script has execute permissions:
 
    ```bash
-   chmod +x /home/ubuntu/path/to/your/project/commands/deploy.sh
+   chmod +x /home/ubuntu/src/py-fastapi-homework-5-ec2-deploy-task/commands/deploy.sh
    ```
 
 4. **Test the Deployment Script Manually:**
@@ -2384,7 +2384,7 @@ echo "Deployment completed successfully."
    Before relying on GitHub Actions, execute the script manually on your EC2 instance to ensure it works as expected:
 
    ```bash
-   bash /home/ubuntu/path/to/your/project/commands/deploy.sh
+   bash /home/ubuntu/src/py-fastapi-homework-5-ec2-deploy-task/commands/deploy.sh
    ```
 
    **Expected Output:**

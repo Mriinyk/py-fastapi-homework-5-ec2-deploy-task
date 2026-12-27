@@ -30,8 +30,7 @@ RUN poetry config virtualenvs.create false
 # Selecting a working directory
 WORKDIR /usr/src/poetry
 
-# Install dependencies with Poetry
-RUN poetry lock
+# Install dependencies from the committed lock file
 RUN poetry install --no-root --only main
 
 # Selecting a working directory
