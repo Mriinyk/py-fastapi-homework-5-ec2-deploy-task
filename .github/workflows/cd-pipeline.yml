@@ -35,6 +35,11 @@ jobs:
             echo "::error::EC2_USER secret is missing or empty"
             exit 1
           fi
+          user="$(printf '%s' "$EC2_USER" | tr -d '\r\n' | xargs)"
+          if [[ ! "$user" =~ ^[a-z_][a-z0-9_-]*$ ]]; then
+            echo "::error::EC2_USER must contain only lowercase letters, digits, underscores, and hyphens"
+            exit 1
+          fi
 
       - name: Set up SSH agent
         uses: webfactory/ssh-agent@v0.9.1
@@ -73,6 +78,14 @@ jobs:
           host="${EC2_HOST#http://}"
           host="${host#https://}"
           host="${host%%/*}"
+          host="$(printf '%s' "$host" | tr -d '\r\n' | xargs)"
+          user="$(printf '%s' "$EC2_USER" | tr -d '\r\n' | xargs)"
+
+          if [[ ! "$user" =~ ^[a-z_][a-z0-9_-]*$ ]]; then
+            echo "::error::EC2_USER must contain only lowercase letters, digits, underscores, and hyphens"
+            exit 1
+          fi
+
           ssh -o StrictHostKeyChecking=yes \
-            "$EC2_USER@$host" \
+            "$user@$host" \
             'bash /home/ubuntu/src/py-fastapi-homework-5-ec2-deploy-task/commands/deploy.sh'
